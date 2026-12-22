@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opus — maquette</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Tokens : deviendront src/ui/theme.rs */
+:root {
+  /* Palette ciné : noirs profonds (Blade Runner 2049, Villeneuve) + néons */
+  --bg: #050608;
+  --surface: #0C0E12;
+  --surface-2: #13161C;
+  --panel: #08090C;
+  --border: #1F232B;
+  --border-soft: #14171D;
+  --text: #F4F1EC;
+  --muted: #9BA1AC;
+  --dim: #5F6571;
+  --faint: #2C3039;
+  --accent: #FF8A1F;          /* ambre de Las Vegas (2049) */
+  --accent-hover: #FFA24D;
+  --on-accent: #0A0603;
+  --danger: #FF3B4E;
+
+  --movie: #FF3B4E;           /* rouge néon */
+  --series: #FF8A1F;          /* ambre */
+  --anime: #FF4FD8;           /* magenta hologramme (Joi) */
+  --book: #F2C94C;            /* sable doré (Dune) */
+  --game: #2EE6F0;            /* cyan */
+
+  --todo: #8A93A6;            /* brume froide */
+  --doing: #3D8BFF;           /* bleu électrique */
+  --done: #39E58C;            /* vert néon */
+  --dropped: #7A6270;         /* mauve éteint */
+
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --r: 4px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 13px/1.4 var(--sans);
+  overflow: hidden; min-width: 800px; min-height: 600px;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+input, select, textarea {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 9px 10px; outline: none; width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+::placeholder { color: var(--dim); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; border: 3px solid var(--bg); }
+
+.app { height: 100vh; display: flex; flex-direction: column; }
+
+/* ── EN-TÊTE ── */
+header {
+  background: linear-gradient(180deg, #0B0D11, var(--bg));
+  height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 14px;
+  padding: 0 20px; border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; width: 186px; flex-shrink: 0; }
+.brand img { width: 58px; height: 27px; }
+.brand-name { font: 24px/1 var(--serif); letter-spacing: .5px; }
+.spectrum { height: 2px; width: 46px; margin-top: 6px; box-shadow: 0 0 8px rgba(255,138,31,.6);
+  background: linear-gradient(90deg, var(--movie), var(--series), var(--book), var(--game), var(--anime)); }
+.spacer { flex: 1; }
+.head-info { color: var(--muted); font-size: 12px; }
+.icon-btn {
+  height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r);
+  color: var(--muted); font-size: 12px; background: var(--surface);
+}
+.icon-btn:hover { color: var(--text); border-color: var(--accent); }
+.primary {
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
+  padding: 9px 16px; border-radius: var(--r);
+}
+.primary { box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+.primary:hover { background: var(--accent-hover); box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 65%, transparent); }
+.primary:disabled { opacity: .4; cursor: default; }
+.ghost { border: 1px solid var(--border); padding: 9px 14px; border-radius: var(--r); color: var(--muted); }
+.ghost:hover { color: var(--text); border-color: var(--accent); }
+
+.layout { flex: 1; min-height: 0; display: flex; }
+
+/* ── NAVIGATION (catégories) ── */
+nav { width: 206px; flex-shrink: 0; padding: 22px 14px; border-right: 1px solid var(--border); overflow-y: auto; }
+.label { color: var(--dim); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; margin: 0 0 10px 8px; text-transform: uppercase; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 9px 10px; margin-bottom: 2px; border-radius: var(--r); color: var(--muted);
+  border-left: 2px solid transparent;
+}
+.nav-item:hover { background: var(--surface); color: var(--text); }
+.nav-item.active { background: linear-gradient(90deg, color-mix(in srgb, var(--c, var(--accent)) 16%, transparent), transparent 85%); color: var(--text); border-left-color: var(--c, var(--accent)); }
+.count { margin-left: auto; color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 26px; }
+.stat { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--r); padding: 10px; }
+.stat b { display: block; font: 20px/1 var(--serif); }
+.stat span { color: var(--dim); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ── FILTRES ── */
+.filters { width: 200px; flex-shrink: 0; padding: 22px 14px; border-right: 1px solid var(--border); overflow-y: auto; }
+.section { margin-bottom: 26px; }
+.search-wrap { position: relative; }
+.search-wrap input { padding-right: 28px; }
+.clear { position: absolute; right: 8px; top: 8px; color: var(--dim); }
+.clear:hover { color: var(--text); }
+.letters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.letter { height: 24px; border-radius: 3px; color: var(--muted); font-size: 11px; }
+.letter:hover:not(:disabled), .letter.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent); }
+.letter:disabled { color: var(--faint); cursor: default; }
+.reset { color: var(--danger); font-size: 11px; margin: 8px 0 0 8px; }
+
+/* ── CATALOGUE ── */
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cat-head { padding: 24px 24px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-end; gap: 16px; }
+h1 { font: 30px/1.1 var(--serif); margin: 0 0 6px; font-weight: 400; }
+.subtitle { color: var(--muted); font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 11px; border: 1px solid var(--border); border-radius: 3px; padding: 3px 8px; color: var(--muted); }
+.chip button { margin-left: 6px; color: var(--dim); }
+.chip button:hover { color: var(--text); }
+.list { flex: 1; overflow-y: auto; padding: 6px 14px 20px; }
+.row {
+  display: grid; grid-template-columns: 48px minmax(140px, 1fr) 52px 92px 92px 74px;
+  align-items: center; gap: 14px; padding: 8px 10px; border-radius: var(--r);
+  border-bottom: 1px solid var(--border-soft); border-left: 2px solid transparent; cursor: pointer;
+}
+.row:hover { background: var(--surface); }
+.row.selected { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); border-left-color: var(--c); }
+.cover { width: 48px; height: 72px; border-radius: 2px; object-fit: cover; background: var(--surface-2); display: block; }
+.ph { display: flex; align-items: center; justify-content: center; font: 16px var(--serif); color: #FFFFFFAA;
+  background: linear-gradient(150deg, var(--c), var(--surface) 75%); }
+.title { font: 500 15px/1.25 var(--serif); margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { color: var(--dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.year { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.pill { font-size: 11px; padding: 4px 8px; border-radius: 3px; text-align: center; white-space: nowrap;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.mini-stars { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
+.mini-stars i { color: var(--faint); font-style: normal; }
+.empty { text-align: center; color: var(--dim); padding: 90px 0; }
+.empty b { display: block; font: 20px var(--serif); color: var(--muted); margin-bottom: 6px; font-weight: 400; }
+
+/* ── FICHE ── */
+.detail { width: 320px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--panel); overflow-y: auto; padding: 20px; }
+.detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.detail-top .label { margin: 0; }
+.x { color: var(--dim); font-size: 18px; line-height: 1; }
+.x:hover { color: var(--text); }
+.big-cover { width: 160px; height: 240px; margin: 0 auto 18px; border-radius: 3px; object-fit: cover; display: block;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c) 35%, transparent), 0 12px 30px #000; }
+.big-cover.ph { font-size: 40px; }
+h2 { font: 24px/1.2 var(--serif); margin: 0 0 6px; font-weight: 400; }
+.byline { color: var(--muted); margin-bottom: 14px; }
+.d-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.d-chip { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--c, var(--muted));
+  border: 1px solid color-mix(in srgb, var(--c, var(--muted)) 35%, transparent); padding: 4px 8px; border-radius: 3px; }
+.d-label { color: var(--dim); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 8px; }
+.states { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 20px; }
+.state { border: 1px solid var(--border); border-radius: var(--r); padding: 8px; color: var(--muted); font-size: 12px;
+  display: flex; align-items: center; gap: 7px; }
+.state:hover { color: var(--text); border-color: var(--c); }
+.state.on { color: var(--c); border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 30%, transparent); }
+.stars { display: flex; gap: 2px; margin-bottom: 20px; }
+.star { font-size: 22px; color: var(--faint); line-height: 1; }
+.star.on { color: var(--accent); text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
+.prose { color: var(--muted); line-height: 1.6; margin: 0 0 20px; }
+.note { font: italic 13px/1.6 var(--serif); color: var(--muted); border-left: 2px solid var(--border); padding: 4px 0 4px 12px; margin: 0 0 20px; }
+.actions { display: flex; gap: 8px; margin-top: 8px; }
+.actions button { flex: 1; }
+.danger-btn { border: 1px solid var(--border); padding: 9px; border-radius: var(--r); color: var(--muted); }
+.danger-btn:hover { color: var(--danger); border-color: var(--danger); }
+
+/* ── FENÊTRES ── */
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+.window { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; width: 560px; max-height: 88vh;
+  display: flex; flex-direction: column; box-shadow: 0 0 0 1px #000, 0 24px 60px #000, 0 0 60px rgba(255,138,31,.08); }
+.window.small { width: 400px; }
+.window.detail-win { width: 360px; }
+.w-head { padding: 20px 22px 14px; display: flex; justify-content: space-between; align-items: center; }
+.w-head h3 { font: 22px var(--serif); margin: 0; font-weight: 400; }
+.w-body { padding: 0 22px 16px; overflow-y: auto; }
+.w-foot { padding: 14px 22px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg button { border: 1px solid var(--border); border-radius: 3px; padding: 6px 10px; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.seg button:hover { color: var(--text); }
+.seg button.on { color: var(--c, var(--text)); border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); }
+.search-row { display: flex; gap: 8px; }
+.search-row select { width: 70px; }
+.res-head { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; margin: 14px 0 8px; }
+.res-head button { color: var(--muted); }
+.res-head button:hover { color: var(--text); }
+.result { display: grid; grid-template-columns: 18px 40px 1fr; gap: 12px; align-items: center; padding: 9px; border: 1px solid var(--border-soft); border-radius: var(--r); margin-bottom: 6px; cursor: pointer; }
+.result:hover { border-color: var(--border); background: var(--surface); }
+.result.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
+.result .cover { width: 40px; height: 60px; }
+.check { width: 16px; height: 16px; border: 1px solid var(--dim); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--on-accent); }
+.result.on .check { background: var(--c); border-color: var(--c); }
+.desc { color: var(--muted); font-size: 12px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.state-msg { text-align: center; color: var(--dim); padding: 46px 0; line-height: 1.7; }
+.skeleton { height: 80px; border-radius: var(--r); background: var(--surface); margin-bottom: 6px; animation: pulse 1.1s infinite alternate; }
+@keyframes pulse { to { background: var(--surface-2); } }
+.hint { color: var(--faint); font-size: 11px; margin-top: 10px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; color: var(--dim); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.err { color: var(--danger); font-size: 12px; margin-right: auto; }
+
+/* ── TOAST ── */
+.toast { position: fixed; right: 22px; bottom: 22px; background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 2px solid var(--accent); color: var(--text); padding: 11px 16px; border-radius: var(--r); z-index: 20;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: up .18s ease-out; }
+@keyframes up { from { transform: translateY(8px); opacity: 0; } }
+
+/* ── RÉDUCTION PROGRESSIVE ── */
+@media (max-width: 1250px) {
+  .row { grid-template-columns: 48px minmax(120px, 1fr) 52px 92px 74px; }
+  .row .tag { display: none; }
+}
+@media (max-width: 1100px) {
+  nav { width: 168px; } .filters { width: 176px; } .brand { width: 154px; }
+  .detail { width: 280px; }
+  .row { grid-template-columns: 48px minmax(120px, 1fr) 52px 92px; }
+  .row .mini-stars { display: none; }
+}
+/* < 960 px : la fiche s'ouvre en fenêtre centrale (géré en JS) */
+@media (max-width: 960px) { .detail { display: none; } .head-info { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="logo-mark.svg" alt="">
+      <div><div class="brand-name">Opus</div><div class="spectrum"></div></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="head-info" id="headInfo"></span>
+    <button class="icon-btn" id="btnExport" title="Exporter la bibliothèque (JSON)">↑ Exporter</button>
+    <button class="icon-btn" id="btnImport" title="Importer une sauvegarde (JSON)">↓ Importer</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+    <button class="primary" id="btnAdd" title="Ctrl+N">＋ Ajouter une œuvre</button>
+  </header>
+
+  <div class="layout">
+    <nav id="nav"></nav>
+
+    <aside class="filters">
+      <div class="section">
+        <div class="label">Recherche</div>
+        <div class="search-wrap">
+          <input id="q" placeholder="Filtrer par titre…  (Ctrl+F)">
+          <button class="clear" id="qClear" hidden>×</button>
+        </div>
+      </div>
+      <div class="section"><div class="label">État</div><div id="states"></div></div>
+      <div class="section"><div class="label">Tri</div><div id="sorts"></div></div>
+      <div class="section"><div class="label">Initiale</div><div id="letters"></div></div>
+    </aside>
+
+    <main>
+      <div class="cat-head" id="catHead"></div>
+      <div class="list" id="list"></div>
+    </main>
+
+    <aside class="detail" id="detail" hidden></aside>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+/* ─── Constantes ─── */
+const CATS = {
+  movie:  { label: 'Films',  one: 'Film',  creator: 'Réalisateur' },
+  series: { label: 'Séries', one: 'Série', creator: 'Créateur' },
+  anime:  { label: 'Animés', one: 'Animé', creator: 'Studio' },
+  book:   { label: 'Livres', one: 'Livre', creator: 'Auteur' },
+  game:   { label: 'Jeux',   one: 'Jeu',   creator: 'Studio' },
+};
+const STATES = { todo: 'À faire', doing: 'En cours', done: 'Terminé', dropped: 'Abandonné' };
+const SORTS = { added: 'Récemment ajoutés', alpha: 'Alphabétique', year: 'Année' };
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/* ─── État ─── */
+let items = DATA.map(i => ({ ...i }));
+const S = { cat: 'all', st: 'all', letter: 'all', q: '', sort: 'added', sel: null, modal: null };
+
+/* ─── Outils ─── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+const isDup = (title, cat, exceptId) => items.some(i => i.cat === cat && i.id !== exceptId && norm(i.title) === norm(title));
+const narrow = () => window.innerWidth < 960;
+const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+
+function cover(it, cls) {
+  const c = `--c:var(--${it.cat})`;
+  const ph = `<div class="${cls} ph" style="${c}">${esc((it.title || '?')[0])}</div>`;
+  if (!it.cover) return ph;
+  return `<img class="${cls}" src="${esc(it.cover)}" alt="" loading="lazy" style="${c}"
+    onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(ph)}">`;
+}
+function miniStars(r) { return '★'.repeat(r) + `<i>${'★'.repeat(5 - r)}</i>`; }
+
+let toastTimer;
+function toast(msg) {
+  $('toast').innerHTML = `<div class="toast">${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').innerHTML = '', 2600);
+}
+
+/* ─── Filtrage ─── */
+const matchCat = i => S.cat === 'all' || i.cat === S.cat;
+const matchSt = i => S.st === 'all' || i.status === S.st;
+function filtered() {
+  const q = norm(S.q);
+  const list = items.filter(i => matchCat(i) && matchSt(i)
+    && (S.letter === 'all' || norm(i.title)[0]?.toUpperCase() === S.letter)
+    && (!q || norm(i.title).includes(q)));
+  if (S.sort === 'alpha') list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+  else if (S.sort === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+  else list.sort((a, b) => b.added - a.added);
+  return list;
+}
+
+/* ─── Rendu ─── */
+function render() {
+  renderNav(); renderFilters(); renderList(); renderDetail(); renderModal();
+  $('headInfo').textContent = `${items.length} œuvres enregistrées`;
+}
+
+function renderNav() {
+  const n = c => items.filter(i => (c === 'all' || i.cat === c) && matchSt(i)).length;
+  const entry = (k, label) => `<button class="nav-item ${S.cat === k ? 'active' : ''}" data-cat="${k}"
+    style="--c:${k === 'all' ? 'var(--accent)' : `var(--${k})`}">
+    ${k === 'all' ? '<span class="dot" style="--c:var(--muted)"></span>' : '<span class="dot"></span>'}
+    ${label}<span class="count">${n(k)}</span></button>`;
+  const doing = items.filter(i => i.status === 'doing').length;
+  const done = items.filter(i => i.status === 'done').length;
+  $('nav').innerHTML = `<div class="label">Catégories</div>
+    ${entry('all', 'Toutes')}${Object.entries(CATS).map(([k, c]) => entry(k, c.label)).join('')}
+    <div class="stats">
+      <div class="stat"><b>${doing}</b><span>En cours</span></div>
+      <div class="stat"><b>${done}</b><span>Terminées</span></div>
+    </div>`;
+}
+
+function renderFilters() {
+  $('states').innerHTML = Object.entries(STATES).map(([k, l]) => `
+    <button class="nav-item ${S.st === k ? 'active' : ''}" data-st="${k}" style="--c:var(--${k})">
+      <span class="dot"></span>${l}<span class="count">${items.filter(i => i.status === k && matchCat(i)).length}</span>
+    </button>`).join('');
+  $('sorts').innerHTML = Object.entries(SORTS).map(([k, l]) => `
+    <button class="nav-item ${S.sort === k ? 'active' : ''}" data-sort="${k}">${l}</button>`).join('');
+  const used = new Set(items.filter(i => matchCat(i) && matchSt(i)).map(i => norm(i.title)[0]?.toUpperCase()));
+  $('letters').innerHTML = `<div class="letters">${LETTERS.map(l => `
+    <button class="letter ${S.letter === l ? 'active' : ''}" data-letter="${l}" ${used.has(l) ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+    ${S.letter !== 'all' ? '<button class="reset" data-letter="all">× Toutes les lettres</button>' : ''}`;
+  $('qClear').hidden = !S.q;
+}
+
+function renderList() {
+  const list = filtered();
+  const title = S.cat === 'all' ? 'Ma collection' : CATS[S.cat].label;
+  const chips = [];
+  if (S.st !== 'all') chips.push(['st', STATES[S.st]]);
+  if (S.letter !== 'all') chips.push(['letter', `Initiale ${S.letter}`]);
+  if (S.q) chips.push(['q', `« ${S.q} »`]);
+  $('catHead').innerHTML = `<div>
+      <h1>${title}</h1>
+      <div class="subtitle">${plural(list.length, 'œuvre')} · ${SORTS[S.sort].toLowerCase()}</div>
+      ${chips.length ? `<div class="chips">${chips.map(([k, l]) => `<span class="chip">${esc(l)}<button data-clear="${k}">×</button></span>`).join('')}</div>` : ''}
+    </div>`;
+  if (!list.length) {
+    $('list').innerHTML = `<div class="empty"><b>Rien à afficher</b>${items.length ? 'Aucune œuvre ne correspond aux filtres.' : 'Ajoute ta première œuvre avec « Ajouter ».'}</div>`;
+    return;
+  }
+  $('list').innerHTML = list.map(i => `
+    <div class="row ${S.sel === i.id ? 'selected' : ''}" data-open="${i.id}" style="--c:var(--${i.cat})">
+      ${cover(i, 'cover')}
+      <div style="min-width:0">
+        <div class="title" title="${esc(i.title)}">${esc(i.title)}</div>
+        <div class="meta">${esc([i.creator, i.genre].filter(Boolean).join(' · ') || '—')}</div>
+      </div>
+      <div class="year">${esc(i.year || '')}</div>
+      <div class="tag"><span class="dot"></span>${CATS[i.cat].one}</div>
+      <div class="pill" style="--c:var(--${i.status})">${STATES[i.status]}</div>
+      <div class="mini-stars">${i.status === 'done' && i.rating ? miniStars(i.rating) : ''}</div>
+    </div>`).join('');
+}
+
+function detailHTML(it) {
+  return `
+    <div class="detail-top"><div class="label">Fiche de l'œuvre</div><button class="x" data-close-detail>×</button></div>
+    ${cover(it, 'big-cover')}
+    <h2>${esc(it.title)}</h2>
+    <div class="byline">${esc([it.creator, it.year].filter(Boolean).join(' · ') || '—')}</div>
+    <div class="d-chips">
+      <span class="d-chip" style="--c:var(--${it.cat})">${CATS[it.cat].one}</span>
+      ${it.genre ? `<span class="d-chip">${esc(it.genre)}</span>` : ''}
+    </div>
+    <div class="d-label">État</div>
+    <div class="states">${Object.entries(STATES).map(([k, l]) => `
+      <button class="state ${it.status === k ? 'on' : ''}" data-set-st="${k}" style="--c:var(--${k})"><span class="dot"></span>${l}</button>`).join('')}</div>
+    ${it.status === 'done' ? `<div class="d-label">Ma note</div>
+      <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="star ${n <= (it.rating || 0) ? 'on' : ''}" data-rate="${n}">★</button>`).join('')}</div>` : ''}
+    ${it.description ? `<div class="d-label">Description</div><p class="prose">${esc(it.description)}</p>` : ''}
+    ${it.note ? `<div class="d-label">Note personnelle</div><p class="note">${esc(it.note)}</p>` : ''}
+    <div class="d-label">Ajouté le</div>
+    <p class="prose">${new Date(it.added).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <div class="actions">
+      <button class="ghost" data-edit>Modifier</button>
+      <button class="danger-btn" data-delete>Supprimer</button>
+    </div>`;
+}
+
+function renderDetail() {
+  const it = items.find(i => i.id === S.sel);
+  const d = $('detail');
+  d.hidden = !it || narrow();
+  if (it && !narrow()) d.innerHTML = detailHTML(it);
+}
+
+/* ─── Fenêtres ─── */
+function renderModal() {
+  const m = S.modal;
+  const sel = items.find(i => i.id === S.sel);
+  if (!m && narrow() && sel) {
+    // Fenêtre étroite : la fiche passe en fenêtre centrale.
+    $('modal').innerHTML = `<div class="overlay" data-backdrop><div class="window detail-win"><div class="w-body" style="padding-top:20px">${detailHTML(sel)}</div></div></div>`;
+    return;
+  }
+  if (!m) { $('modal').innerHTML = ''; return; }
+  if (m.type === 'search') return renderSearch(m);
+  if (m.type === 'form') return renderForm(m);
+  if (m.type === 'confirm') {
+    $('modal').innerHTML = `<div class="overlay" data-backdrop><div class="window small">
+      <div class="w-head"><h3>Supprimer cette œuvre ?</h3></div>
+      <div class="w-body"><p class="prose">« ${esc(sel?.title)} » sera retirée de ta bibliothèque. Cette action est définitive.</p></div>
+      <div class="w-foot"><span class="spacer"></span><button class="ghost" data-close>Annuler</button><button class="primary" style="background:var(--danger)" data-confirm-delete>Supprimer</button></div>
+    </div></div>`;
+  }
+}
+
+/* Recherche en ligne simulée. Mots-clés de test : « rien », « erreur », « horsligne ». */
+function fakeSearch(q, cat, n) {
+  const k = norm(q);
+  if (k === 'rien') return { phase: 'empty' };
+  if (k === 'erreur') return { phase: 'error' };
+  if (k === 'horsligne') return { phase: 'offline' };
+  const suffixes = ['', ' II', ' : Origines', ' — Édition complète', ' Remastered', ' : La Suite', ' Chronicles', ' Zero'];
+  const genres = ['Drame', 'Action', 'Aventure', 'Science-fiction', 'Fantastique', 'Thriller', 'RPG'];
+  const T = q.trim().replace(/^./, c => c.toUpperCase());
+  const local = items.filter(i => i.cat === cat && norm(i.title).includes(k)).slice(0, 2)
+    .map(i => ({ title: i.title, creator: i.creator, year: i.year, genre: i.genre, cover: i.cover, description: i.description }));
+  const fake = Array.from({ length: n }, (_, x) => ({
+    title: T + suffixes[x % suffixes.length] + (x >= suffixes.length ? ` ${x}` : ''),
+    creator: cat === 'book' ? 'A. Auteur' : null,
+    year: String(2024 - x * 3), genre: genres[x % genres.length], cover: null,
+    description: 'Résultat simulé pour la maquette. La vraie app interrogera ' + { movie: 'OMDb', series: 'TVMaze', anime: 'AniList', book: 'Google Books', game: 'RAWG' }[cat] + '.',
+  }));
+  return { phase: 'done', results: [...local, ...fake].slice(0, n) };
+}
+
+function renderSearch(m) {
+  const c = `--c:var(--${m.cat})`;
+  let body;
+  if (m.phase === 'loading') body = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  else if (m.phase === 'idle') body = '<div class="state-msg">Choisis une catégorie, tape un titre, puis Entrée.</div>';
+  else if (m.phase === 'empty') body = '<div class="state-msg">Aucun résultat. Essaie un autre titre,<br>ou passe par la saisie manuelle.</div>';
+  else if (m.phase === 'error') body = '<div class="state-msg" style="color:var(--danger)">Erreur réseau.<br><span style="color:var(--dim)">Réessaie ou utilise la saisie manuelle.</span></div>';
+  else if (m.phase === 'offline') body = '<div class="state-msg">Pas de connexion internet.<br>La recherche en ligne est indisponible.</div>';
+  else body = `<div class="res-head">
+      <button data-select-all>${m.selected.size === m.results.length ? 'Tout désélectionner' : 'Tout sélectionner'}</button>
+      <span>${plural(m.results.length, 'résultat')}</span></div>
+    ${m.results.map((r, x) => {
+      const dup = isDup(r.title, m.cat);
+      return `<div class="result ${m.selected.has(x) ? 'on' : ''}" data-pick="${x}" style="${c}">
+        <span class="check">${m.selected.has(x) ? '✓' : ''}</span>
+        ${cover({ ...r, cat: m.cat }, 'cover')}
+        <div style="min-width:0">
+          <div class="title">${esc(r.title)}</div>
+          <div class="meta">${esc([r.creator, r.year, r.genre].filter(Boolean).join(' · '))}${dup ? ' · <span style="color:var(--danger)">déjà dans ta bibliothèque</span>' : ''}</div>
+          ${r.description ? `<div class="desc">${esc(r.description)}</div>` : ''}
+        </div></div>`;
+    }).join('')}`;
+  $('modal').innerHTML = `<div class="overlay" data-backdrop><div class="window">
+    <div class="w-head"><h3>Ajouter une œuvre</h3><button class="x" data-close>×</button></div>
+    <div class="w-body">
+      <div class="seg">${Object.entries(CATS).map(([k, v]) => `<button class="${m.cat === k ? 'on' : ''}" data-search-cat="${k}" style="--c:var(--${k})"><span class="dot"></span>${v.label}</button>`).join('')}</div>
+      <div class="search-row">
+        <input id="sq" value="${esc(m.q)}" placeholder="Titre à rechercher…">
+        <select id="slimit">${[5, 10, 15, 20].map(n => `<option ${m.limit === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <button class="primary" data-do-search ${m.phase === 'loading' ? 'disabled' : ''}>Chercher</button>
+      </div>
+      ${body}
+      <div class="hint">Maquette : les résultats sont simulés. Mots-clés de test : « rien », « erreur », « horsligne ».</div>
+    </div>
+    <div class="w-foot">
+      <button class="ghost" data-close>Fermer</button><span class="spacer"></span>
+      <button class="ghost" data-manual>Saisie manuelle</button>
+      ${m.selected?.size ? `<button class="primary" data-add-selected>Ajouter la sélection (${m.selected.size})</button>` : ''}
+    </div></div></div>`;
+  const sq = $('sq');
+  sq.focus(); sq.setSelectionRange(sq.value.length, sq.value.length);
+}
+
+function renderForm(m) {
+  const f = m.form;
+  $('modal').innerHTML = `<div class="overlay" data-backdrop><div class="window">
+    <div class="w-head"><h3>${m.editId ? 'Modifier' : 'Saisie manuelle'}</h3><button class="x" data-close>×</button></div>
+    <div class="w-body">
+      <div class="field"><label>Catégorie</label><div class="seg">${Object.entries(CATS).map(([k, v]) => `<button class="${f.cat === k ? 'on' : ''}" data-form-cat="${k}" style="--c:var(--${k})"><span class="dot"></span>${v.label}</button>`).join('')}</div></div>
+      <div class="field"><label>Titre *</label><input data-f="title" value="${esc(f.title)}" placeholder="Titre…"></div>
+      <div class="grid2">
+        <div class="field"><label>${CATS[f.cat].creator}</label><input data-f="creator" value="${esc(f.creator)}"></div>
+        <div class="field"><label>Année</label><input data-f="year" value="${esc(f.year)}" placeholder="2024"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Genre</label><input data-f="genre" value="${esc(f.genre)}" placeholder="Drame, RPG…"></div>
+        <div class="field"><label>URL de la couverture</label><input data-f="cover" value="${esc(f.cover)}" placeholder="https://…"></div>
+      </div>
+      <div class="field"><label>État</label><div class="seg">${Object.entries(STATES).map(([k, l]) => `<button class="${f.status === k ? 'on' : ''}" data-form-st="${k}" style="--c:var(--${k})"><span class="dot"></span>${l}</button>`).join('')}</div></div>
+      ${f.status === 'done' ? `<div class="field"><label>Ma note</label><div class="stars" style="margin:0">${[1, 2, 3, 4, 5].map(n => `<button class="star ${n <= f.rating ? 'on' : ''}" data-form-rate="${n}">★</button>`).join('')}</div></div>` : ''}
+      <div class="field"><label>Description</label><textarea data-f="description" rows="3">${esc(f.description)}</textarea></div>
+      <div class="field"><label>Note personnelle</label><textarea data-f="note" rows="2" placeholder="Recommandé par… / contexte…">${esc(f.note)}</textarea></div>
+    </div>
+    <div class="w-foot">
+      ${m.error ? `<span class="err">${esc(m.error)}</span>` : '<span class="spacer"></span>'}
+      <button class="ghost" data-close>Annuler</button>
+      <button class="primary" data-save ${f.title.trim() ? '' : 'disabled'}>Enregistrer</button>
+    </div></div></div>`;
+}
+
+/* ─── Actions ─── */
+const open = id => { S.sel = S.sel === id ? null : id; render(); };
+function update(id, patch) { items = items.map(i => i.id === id ? { ...i, ...patch } : i); render(); }
+function openSearch() { S.modal = { type: 'search', cat: S.cat === 'all' ? 'movie' : S.cat, q: '', limit: 5, phase: 'idle', results: [], selected: new Set() }; render(); }
+function openForm(editId, cat) {
+  const it = items.find(i => i.id === editId);
+  const blank = { cat: cat || 'movie', title: '', creator: '', year: '', genre: '', cover: '', status: 'todo', rating: 0, description: '', note: '' };
+  S.modal = { type: 'form', editId, form: it ? { ...blank, ...it } : blank };
+  render();
+}
+function closeModal() {
+  if (S.modal) S.modal = null; else S.sel = null;
+  render();
+}
+function doSearch() {
+  const m = S.modal;
+  m.q = $('sq').value; m.limit = +$('slimit').value;
+  if (!m.q.trim()) return;
+  Object.assign(m, { phase: 'loading', results: [], selected: new Set() });
+  renderModal();
+  setTimeout(() => { if (S.modal === m) { Object.assign(m, fakeSearch(m.q, m.cat, m.limit)); renderModal(); } }, 600);
+}
+function addSelected() {
+  const m = S.modal;
+  const seen = new Set(items.map(i => i.cat + '|' + norm(i.title)));
+  let skipped = 0; const kept = [];
+  for (const x of m.selected) {
+    const r = m.results[x], key = m.cat + '|' + norm(r.title);
+    if (seen.has(key)) { skipped++; continue; }
+    seen.add(key);
+    kept.push({ ...r, id: uid(), cat: m.cat, status: 'todo', rating: 0, added: Date.now() });
+  }
+  items = [...kept, ...items];
+  S.modal = null; render();
+  if (!kept.length) return toast('Déjà dans ta bibliothèque, rien à ajouter.');
+  const base = kept.length === 1 ? `« ${kept[0].title} » ajouté` : `${kept.length} œuvres ajoutées`;
+  toast(skipped ? `${base} (${plural(skipped, 'doublon')} ignoré${skipped > 1 ? 's' : ''})` : base);
+}
+function save() {
+  const m = S.modal, f = m.form;
+  const title = f.title.trim();
+  if (!title) return;
+  if (isDup(title, f.cat, m.editId)) { m.error = `« ${title} » est déjà dans ta bibliothèque.`; return renderModal(); }
+  const clean = k => (f[k] || '').trim() || undefined;
+  const it = { id: m.editId || uid(), cat: f.cat, title, creator: clean('creator'), year: clean('year'), genre: clean('genre'),
+    cover: clean('cover'), description: clean('description'), note: clean('note'), status: f.status,
+    rating: f.status === 'done' ? f.rating : 0, added: items.find(i => i.id === m.editId)?.added || Date.now() };
+  items = m.editId ? items.map(i => i.id === it.id ? it : i) : [it, ...items];
+  S.modal = null; S.sel = it.id; render();
+  toast(m.editId ? 'Modifié' : `« ${title} » ajouté`);
+}
+
+/* ─── Événements ─── */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-open], [data-pick], [data-backdrop]');
+  if (!t) return;
+  const d = t.dataset;
+  if ('backdrop' in d) { if (e.target === t) closeModal(); return; }
+  if (d.cat) { S.cat = S.cat === d.cat && d.cat !== 'all' ? 'all' : d.cat; S.letter = 'all'; return render(); }
+  if (d.st) { S.st = S.st === d.st ? 'all' : d.st; S.letter = 'all'; return render(); }
+  if (d.sort) { S.sort = d.sort; return render(); }
+  if (d.letter) { S.letter = S.letter === d.letter ? 'all' : d.letter; return render(); }
+  if (d.clear === 'q') { $('q').value = ''; S.q = ''; return render(); }
+  if (d.clear) { S[d.clear] = 'all'; return render(); }
+  if (d.open) return open(d.open);
+  if ('closeDetail' in d) { S.sel = null; return render(); }
+  if (d.setSt) return update(S.sel, { status: d.setSt, rating: d.setSt === 'done' ? items.find(i => i.id === S.sel).rating || 0 : 0 });
+  if (d.rate) { const it = items.find(i => i.id === S.sel); return update(S.sel, { rating: it.rating === +d.rate ? 0 : +d.rate }); }
+  if ('edit' in d) return openForm(S.sel);
+  if ('delete' in d) { S.modal = { type: 'confirm' }; return render(); }
+  if ('confirmDelete' in d) { const t2 = items.find(i => i.id === S.sel)?.title; items = items.filter(i => i.id !== S.sel); S.sel = null; S.modal = null; render(); return toast(`« ${t2} » supprimé`); }
+  if ('close' in d) return closeModal();
+  const m = S.modal;
+  if (d.searchCat) { Object.assign(m, { cat: d.searchCat, q: $('sq').value, phase: 'idle', results: [], selected: new Set() }); return renderModal(); }
+  if ('doSearch' in d) return doSearch();
+  if (d.pick) { const x = +d.pick; m.selected.has(x) ? m.selected.delete(x) : m.selected.add(x); m.q = $('sq').value; return renderModal(); }
+  if ('selectAll' in d) { m.selected = m.selected.size === m.results.length ? new Set() : new Set(m.results.map((_, x) => x)); m.q = $('sq').value; return renderModal(); }
+  if ('addSelected' in d) return addSelected();
+  if ('manual' in d) return openForm(null, m.cat);
+  if (d.formCat) { m.form.cat = d.formCat; return renderModal(); }
+  if (d.formSt) { m.form.status = d.formSt; return renderModal(); }
+  if (d.formRate) { m.form.rating = m.form.rating === +d.formRate ? 0 : +d.formRate; return renderModal(); }
+  if ('save' in d) return save();
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; S.letter = 'all'; renderFilters(); renderList(); return; }
+  if (e.target.id === 'sq') { S.modal.q = e.target.value; return; }
+  const k = e.target.dataset.f;
+  if (k && S.modal?.type === 'form') {
+    S.modal.form[k] = e.target.value; S.modal.error = null;
+    document.querySelector('[data-save]').disabled = !S.modal.form.title.trim();
+  }
+});
+$('qClear').onclick = () => { $('q').value = ''; S.q = ''; renderFilters(); renderList(); };
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return closeModal();
+  if (e.key === 'Enter' && e.target.id === 'sq') return doSearch();
+  if (e.ctrlKey && e.key.toLowerCase() === 'n') { e.preventDefault(); return openSearch(); }
+  if (e.ctrlKey && e.key.toLowerCase() === 'f') { e.preventDefault(); $('q').focus(); $('q').select(); }
+});
+
+$('btnAdd').onclick = openSearch;
+$('btnExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' }));
+  a.download = `opus-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast(`${items.length} œuvres exportées`);
+};
+$('btnImport').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data)) return toast('Fichier invalide.');
+    const ids = new Set(items.map(i => i.id));
+    const add = data.filter(i => i?.id && i.title && CATS[i.cat] && !ids.has(i.id));
+    items = [...add, ...items]; render();
+    toast(add.length ? `${plural(add.length, 'œuvre')} importée${add.length > 1 ? 's' : ''}` : 'Aucune nouvelle œuvre à importer.');
+  } catch { toast('Fichier invalide ou corrompu.'); }
+};
+window.addEventListener('resize', () => { renderDetail(); renderModal(); });
+
+render();
+</script>
+</body>
+</html>

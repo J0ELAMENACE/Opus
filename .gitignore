@@ -1,0 +1,14 @@
+# Compilation
+/target/
+
+# Archives, gardées seulement en local
+/archives/
+
+# Bibliothèques et sauvegardes personnelles : jamais dans le dépôt
+*.json
+!/tests/fixtures/*.json
+/maquette/data.js
+
+# Outils de travail
+.claude/
+/plans/

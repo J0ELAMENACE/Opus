@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône d'application Opus, palette néon. Le texte devra être converti en tracés avant export PNG/ICO. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="tile"><rect x="50" y="50" width="412" height="412" rx="70"/></clipPath>
+  </defs>
+  <rect x="50" y="50" width="412" height="412" rx="70" fill="#050608" stroke="#1F232B" stroke-width="2"/>
+  <g clip-path="url(#tile)">
+    <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="40" y1="270" x2="218.5" y2="216" stroke="#F4F1EC" stroke-width="5"/>
+      <!-- Les 5 rayons partent tous du point d'impact et s'ouvrent en éventail -->
+      <polygon points="218.5,216 472,229.5 472,236.5" fill="#FF3B4E"/>
+      <polygon points="218.5,216 472,250.5 472,257.5" fill="#FF8A1F"/>
+      <polygon points="218.5,216 472,271.5 472,278.5" fill="#F2C94C"/>
+      <polygon points="218.5,216 472,292.5 472,299.5" fill="#2EE6F0"/>
+      <polygon points="218.5,216 472,313.5 472,320.5" fill="#FF4FD8"/>
+      <polygon points="256,155 347,303 165,303" stroke="#F4F1EC" stroke-width="6"/>
+    </g>
+  </g>
+  <text x="256" y="388" text-anchor="middle" fill="#F4F1EC" font-family="IBM Plex Serif, Georgia, serif" font-size="58">Opus</text>
+</svg>

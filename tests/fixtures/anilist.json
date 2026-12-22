@@ -1,0 +1,6 @@
+{"data": {"Page": {"media": [
+  {"title": {"romaji": "Cowboy Bebop", "english": "Cowboy Bebop"}, "startDate": {"year": 1998}, "genres": ["Action", "Adventure"],
+    "coverImage": {"extraLarge": "https://exemple.invalid/xl.png", "large": "https://exemple.invalid/l.png"}, "description": "Résumé<br><br>\nde test."},
+  {"title": {"romaji": "Cowboy Bebop: Yoseatsume Blues", "english": null}, "startDate": {"year": null}, "genres": [],
+    "coverImage": {"extraLarge": null, "large": null}, "description": null}
+]}}}

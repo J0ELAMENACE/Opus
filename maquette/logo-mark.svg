@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 130 432 200">
+  <!-- Symbole Opus : prisme néon, fond transparent. Un rayon par catégorie. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="50" y1="270" x2="218.5" y2="216" stroke="#F4F1EC" stroke-width="5"/>
+    <!-- Les 5 rayons partent tous du point d'impact et s'ouvrent en éventail -->
+    <polygon points="218.5,216 462,228.5 462,235.5" fill="#FF3B4E"/>
+    <polygon points="218.5,216 462,248.5 462,255.5" fill="#FF8A1F"/>
+    <polygon points="218.5,216 462,268.5 462,275.5" fill="#F2C94C"/>
+    <polygon points="218.5,216 462,288.5 462,295.5" fill="#2EE6F0"/>
+    <polygon points="218.5,216 462,308.5 462,315.5" fill="#FF4FD8"/>
+    <polygon points="256,155 347,303 165,303" stroke="#F4F1EC" stroke-width="6"/>
+  </g>
+</svg>

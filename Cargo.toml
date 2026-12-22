@@ -1,0 +1,35 @@
+[package]
+name = "opus"
+version = "1.0.0"
+edition = "2024"
+description = "Carnet culturel personnel"
+
+[profile.release]
+# Exe plus petit et un peu plus rapide ; le build release est plus long.
+lto = true
+strip = true
+
+# Sans optimisation, le décodage des couvertures est trop lent pour juger l'app en développement.
+[profile.dev.package."*"]
+opt-level = 2
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# `persistence` : taille et position de la fenêtre.
+eframe = { version = "0.38", features = ["persistence"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+# Dialogues d'import et d'export.
+rfd = "0.18"
+# Rendu de l'icône et du logo, halos compris.
+resvg = { version = "0.50", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+unicode-normalization = "0.1"
+ureq = "3"
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["wgpu"] }
+
+[build-dependencies]
+winresource = "0.1.34"

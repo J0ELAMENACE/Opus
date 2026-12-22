@@ -1,0 +1,4 @@
+{"count": 2, "next": null, "previous": null, "results": [
+  {"id": 1, "name": "Jeu inventé", "released": "2017-03-03", "background_image": "https://exemple.invalid/jeu.jpg", "genres": [{"id": 3, "name": "Adventure", "slug": "adventure"}]},
+  {"id": 2, "name": "Autre jeu", "released": null, "background_image": null, "genres": []}
+]}

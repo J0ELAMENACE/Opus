@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Film inventé",
+    "creator": "Une Réalisatrice",
+    "year": "2021",
+    "cover": "https://exemple.invalid/a.jpg",
+    "genre": "Science-fiction",
+    "description": "Description de test.",
+    "cat": "movie",
+    "id": "f1",
+    "status": "done",
+    "rating": 5,
+    "added": 1781515200187
+  },
+  {
+    "title": "Élan des Étoiles",
+    "creator": null,
+    "year": "2016",
+    "cover": "https://exemple.invalid/b.jpg",
+    "genre": "Action",
+    "description": null,
+    "cat": "game",
+    "id": "j1",
+    "status": "todo",
+    "rating": 0,
+    "added": "1776780457235"
+  },
+  {
+    "id": "l1",
+    "cat": "book",
+    "title": "Ancien format sans description",
+    "creator": "Un Auteur",
+    "year": "1999",
+    "cover": null,
+    "genre": null,
+    "status": "doing",
+    "rating": 0,
+    "note": "Recommandé par un ami",
+    "added": 1776000000000
+  },
+  {
+    "title": "Série abandonnée",
+    "creator": null,
+    "year": "2010",
+    "cover": "https://exemple.invalid/c.jpg",
+    "genre": "Drame",
+    "description": "Autre description.",
+    "cat": "series",
+    "id": "s1",
+    "status": "dropped",
+    "rating": 0,
+    "added": 1777000000000
+  }
+]

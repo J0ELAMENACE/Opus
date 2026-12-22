@@ -1,0 +1,6 @@
+{"numFound": 3, "docs": [
+  {"title": "Dune Messiah", "author_name": ["Frank Herbert"], "first_publish_year": 1969, "cover_i": 1,
+    "editions": {"numFound": 1, "docs": [{"title": "Le Messie de Dune", "cover_i": 2}]}},
+  {"title": "Livre inventé", "cover_i": 3, "editions": {"numFound": 1, "docs": [{"title": "Livre inventé"}]}},
+  {"title": "Sans édition ni couverture", "editions": {"numFound": 0, "docs": []}}
+]}

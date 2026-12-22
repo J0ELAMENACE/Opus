@@ -1,0 +1,8 @@
+{
+  "recherche": {"Search": [
+    {"Title": "Film inventé", "Year": "2021", "imdbID": "tt0000001", "Type": "movie", "Poster": "https://exemple.invalid/affiche.jpg"},
+    {"Title": "Autre film", "Year": "1998", "imdbID": "tt0000002", "Type": "movie", "Poster": "N/A"}
+  ], "totalResults": "2", "Response": "True"},
+  "detail": {"Title": "Film inventé", "Year": "2021", "Genre": "Drama, Sci-Fi", "Director": "Une Réalisatrice", "Plot": "N/A",
+    "Poster": "https://exemple.invalid/affiche.jpg", "imdbID": "tt0000001", "Type": "movie", "Response": "True"}
+}
